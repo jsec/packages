@@ -63,7 +63,11 @@ test('accepts valid TSX', async () => {
 
 test('rejects array indexes as TSX keys', async () => {
     const ruleIds = await lint(
-        'export const List = ({ items }: { items: string[] }) => items.map((item, index) => <div key={index}>{item}</div>);\n',
+        [
+            'export const List = ({ items }: { items: string[] }) =>',
+            '    items.map((item, index) => <div key={index}>{item}</div>);',
+            '',
+        ].join('\n'),
         'invalid.tsx',
     );
 
