@@ -1,5 +1,15 @@
 # @jarsec/eslint-config
 
+## 7.6.0
+
+### Minor Changes
+
+- e8d6db3: fix(deps): update eslint ecosystem (major)
+
+### Patch Changes
+
+- 185cae8: Disable unicorn/no-asterisk-prefix-in-documentation-comments
+
 ## 7.5.4
 
 ### Patch Changes
