@@ -64,6 +64,8 @@ export default defineConfig([
             'prefer-promise-reject-errors': 'error',
             'prefer-regex-literals': 'error',
             'unicorn/name-replacements': 'off',
+            // Conflicts with `multiline-comment-style`, which requires the asterisks
+            'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
             // TODO: revisit this
             'unicorn/no-null': 'off',
             'unicorn/no-process-exit': 'off',

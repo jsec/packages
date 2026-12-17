@@ -57,6 +57,15 @@ test('requires type aliases in TypeScript', async () => {
     ]);
 });
 
+test('accepts JSDoc comments with asterisk prefixes', async () => {
+    const ruleIds = await lint(
+        '/**\n * The answer.\n */\nexport const answer = 42;\n',
+        'jsdoc.js',
+    );
+
+    assert.deepEqual(ruleIds, []);
+});
+
 test('accepts a valid package.json', async () => {
     const ruleIds = await lint(
         '{\n'
