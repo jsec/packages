@@ -14,7 +14,7 @@
         "release": "turbo build && turbo test && changeset publish"
     },
     "devDependencies": {
-        "@changesets/cli": "3.1.0",
+        "@changesets/cli": "3.2.0",
         "@jarsec/oxlint-config": "2.1.2",
         "@jarsec/tsconfig": "4.0.0",
         "commitizen": "4.3.2",
