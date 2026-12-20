@@ -30,5 +30,5 @@
             "path": "./node_modules/cz-conventional-changelog"
         }
     },
-    "packageManager": "pnpm@12.24.0"
+    "packageManager": "pnpm@12.29.0"
 }
