@@ -1,0 +1,11 @@
+{
+  "extends": "@jarsec/tsconfig/node/lib",
+  "compilerOptions": {
+    "lib": ["es2025", "esnext.error"],
+    "noEmit": true,
+    "rewriteRelativeImportExtensions": true,
+    "target": "es2025",
+    "types": ["node"]
+  },
+  "include": ["src", "test"]
+}

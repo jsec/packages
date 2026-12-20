@@ -1,0 +1,47 @@
+{
+    "name": "@jarsec/structlog",
+    "version": "0.1.0",
+    "description": "Structured logging for Node.js, based on Python's structlog",
+    "keywords": [
+        "logger",
+        "logging",
+        "structlog",
+        "structured-logging"
+    ],
+    "homepage": "https://github.com/jsec/packages/tree/develop/packages/structlog#readme",
+    "license": "MIT",
+    "author": "Jarrod Seccombe <jarrod.seccombe@icloud.com>",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/jsec/packages.git",
+        "directory": "packages/structlog"
+    },
+    "files": [
+        "dist",
+        "src"
+    ],
+    "type": "module",
+    "exports": {
+        ".": "./dist/index.js",
+        "./testing": "./dist/testing.js"
+    },
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    },
+    "scripts": {
+        "build": "tsc --project tsconfig.build.json",
+        "clean": "rm -rf dist",
+        "dev": "tsc --project tsconfig.build.json --watch",
+        "lint": "tsc",
+        "test": "node --test test/*.test.ts"
+    },
+    "devDependencies": {
+        "@jarsec/tsconfig": "4.0.0",
+        "@types/node": "^24.0.0",
+        "typescript": "^6.0.3"
+    },
+    "engines": {
+        "node": ">=24"
+    }
+}
