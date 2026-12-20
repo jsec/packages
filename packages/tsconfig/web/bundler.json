@@ -1,12 +1,10 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "display": "Web - Library (Monorepo)",
+  "display": "Web - Bundled",
   "compilerOptions": {
-    "module": "NodeNext",
-    "target": "es2022",
-    "outDir": "dist",
+    "target": "es2025",
+    "outDir": "${configDir}/dist",
     "allowJs": true,
-    "esModuleInterop": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "moduleDetection": "force",
@@ -19,9 +17,8 @@
     "module": "preserve",
     "noEmit": true,
     "lib": [
-      "es2022",
-      "dom",
-      "dom.iterable"
+      "es2025",
+      "dom"
     ]
   }
 }

@@ -5,8 +5,10 @@ This package includes 8 `tsconfig.json` files, broken out by platform and compil
 ### Installation
 
 ```
-npm install --save-dev @jarsec/tsconfig
+npm install --save-dev @jarsec/tsconfig typescript @types/node
 ```
+
+Web projects can leave out `@types/node`. All configurations target ES2025 (Node 24+).
 
 ### Configurations
 
@@ -21,4 +23,4 @@ Select a configuration from the following table based on your project's context 
 | Web      	| Application           	| No            	| `"extends": "@jarsec/tsconfig/web"`               	|
 | Web      	| Library               	| No            	| `"extends": "@jarsec/tsconfig/web/lib"`           	|
 | Web      	| Library (in monorepo) 	| No            	| `"extends": "@jarsec/tsconfig/web/lib-monorepo"`  	|
-| Web      	| Any                   	| Yes           	| `"extends": "@jarsec/bundler/web"`                	|
+| Web      	| Any                   	| Yes           	| `"extends": "@jarsec/tsconfig/bundler/web"`       	|

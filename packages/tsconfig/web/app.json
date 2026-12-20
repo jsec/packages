@@ -3,10 +3,10 @@
   "display": "Web - Application",
   "compilerOptions": {
     "module": "NodeNext",
-    "target": "es2022",
-    "outDir": "dist",
+    "target": "es2025",
+    "rootDir": "${configDir}",
+    "outDir": "${configDir}/dist",
     "allowJs": true,
-    "esModuleInterop": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "moduleDetection": "force",
@@ -18,9 +18,8 @@
     "allowUnreachableCode": false,
     "sourceMap": true,
     "lib": [
-      "es2022",
-      "dom",
-      "dom.iterable"
+      "es2025",
+      "dom"
     ]
   }
 }
