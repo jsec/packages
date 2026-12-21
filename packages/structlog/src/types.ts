@@ -4,7 +4,7 @@ export const LEVELS = ['trace', 'debug', 'info', 'warn', 'error', 'fatal'] as co
 
 export type Level = (typeof LEVELS)[number];
 
-/** The logger sets `event`, `level` and `timestamp`, so callers can't. */
+/** `event`, `level` and `timestamp` can't be passed as fields. */
 export type Fields = {
     [key: string]: unknown;
     event?: never;

@@ -4,4 +4,5 @@ export { bindContext, mergeContext, withContext } from './context.ts';
 export { jsonRenderer } from './json-renderer.ts';
 export { getLogger, type Logger } from './logger.ts';
 export { addLogLevel, timeStamper } from './processors.ts';
+export { redact } from './redact.ts';
 export type { Fields, Level, LogEvent, Processor, ProcessorContext, Renderer } from './types.ts';
