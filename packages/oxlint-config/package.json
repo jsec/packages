@@ -1,0 +1,37 @@
+{
+    "name": "@jarsec/oxlint-config",
+    "version": "2.1.3",
+    "description": "jsec's oxlint and oxfmt configurations",
+    "homepage": "https://github.com/jsec/code-quality-tools#readme",
+    "license": "MIT",
+    "author": "Jarrod Seccombe <jarrod.seccombe@icloud.com>",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/jsec/code-quality-tools.git",
+        "directory": "packages/oxlint-config"
+    },
+    "type": "module",
+    "exports": {
+        "./lint": "./lint/base.js",
+        "./lint/node": "./lint/node.js",
+        "./lint/react": "./lint/react.js",
+        "./fmt": "./fmt/base.js"
+    },
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    },
+    "scripts": {
+        "test": "node --test test/*.test.js"
+    },
+    "devDependencies": {
+        "oxfmt": "0.83.0",
+        "oxlint": "1.97.0",
+        "oxlint-tsgolint": "7.0.2009"
+    },
+    "peerDependencies": {
+        "oxfmt": "^0.83.0",
+        "oxlint": "^1.92.0",
+        "oxlint-tsgolint": "^7.0.2005"
+    }
+}
