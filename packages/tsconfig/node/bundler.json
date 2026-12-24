@@ -17,11 +17,7 @@
     "allowUnreachableCode": false,
     "module": "preserve",
     "noEmit": true,
-    "lib": [
-      "es2025"
-    ],
-    "types": [
-      "node"
-    ]
+    "lib": ["es2025"],
+    "types": ["node"]
   }
 }

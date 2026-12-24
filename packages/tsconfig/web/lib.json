@@ -18,9 +18,6 @@
     "allowUnreachableCode": false,
     "sourceMap": true,
     "declaration": true,
-    "lib": [
-      "es2025",
-      "dom"
-    ]
+    "lib": ["es2025", "dom"]
   }
 }

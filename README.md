@@ -4,9 +4,12 @@ TypeScript packages published to npm under the `@jarsec` scope.
 
 ## Packages
 
-| Package             | Description                                                 | README                                             |
-| ------------------- | ----------------------------------------------------------- | -------------------------------------------------- |
-| `@jarsec/structlog` | Structured logging for Node.js, based on Python's structlog | [packages/structlog](packages/structlog/README.md) |
+| Package                 | Description                                                 | README                                                     |
+| ----------------------- | ----------------------------------------------------------- | ---------------------------------------------------------- |
+| `@jarsec/eslint-config` | ESLint configurations                                       | [packages/eslint-config](packages/eslint-config/README.md) |
+| `@jarsec/oxlint-config` | oxlint and oxfmt configurations                             | [packages/oxlint-config](packages/oxlint-config/README.md) |
+| `@jarsec/structlog`     | Structured logging for Node.js, based on Python's structlog | [packages/structlog](packages/structlog/README.md)         |
+| `@jarsec/tsconfig`      | TypeScript configurations                                   | [packages/tsconfig](packages/tsconfig/README.md)           |
 
 ## Development
 

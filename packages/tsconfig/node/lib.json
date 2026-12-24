@@ -19,11 +19,7 @@
     "allowUnreachableCode": false,
     "sourceMap": true,
     "declaration": true,
-    "lib": [
-      "es2025"
-    ],
-    "types": [
-      "node"
-    ]
+    "lib": ["es2025"],
+    "types": ["node"]
   }
 }

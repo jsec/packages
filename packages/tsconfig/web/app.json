@@ -17,9 +17,6 @@
     "noImplicitOverride": true,
     "allowUnreachableCode": false,
     "sourceMap": true,
-    "lib": [
-      "es2025",
-      "dom"
-    ]
+    "lib": ["es2025", "dom"]
   }
 }

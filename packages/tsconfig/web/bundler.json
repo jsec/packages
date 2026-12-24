@@ -16,9 +16,6 @@
     "allowUnreachableCode": false,
     "module": "preserve",
     "noEmit": true,
-    "lib": [
-      "es2025",
-      "dom"
-    ]
+    "lib": ["es2025", "dom"]
   }
 }

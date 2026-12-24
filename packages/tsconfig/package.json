@@ -2,19 +2,13 @@
   "name": "@jarsec/tsconfig",
   "version": "5.0.0",
   "description": "jsec's tsconfig configurations",
+  "homepage": "https://github.com/jsec/packages/tree/develop/packages/tsconfig#readme",
   "license": "MIT",
   "author": "Jarrod Seccombe <jarrod.seccombe@icloud.com>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jsec/code-quality-tools.git",
+    "url": "git+https://github.com/jsec/packages.git",
     "directory": "packages/tsconfig"
-  },
-  "publishConfig": {
-    "access": "public",
-    "provenance": true
-  },
-  "peerDependencies": {
-    "typescript": "^6.0.3 || ^7.0.0"
   },
   "exports": {
     "./bundler/node": "./node/bundler.json",
@@ -25,5 +19,12 @@
     "./web": "./web/app.json",
     "./web/lib": "./web/lib.json",
     "./web/lib-monorepo": "./web/lib-monorepo.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "peerDependencies": {
+    "typescript": "^6.0.3 || ^7.0.0"
   }
 }

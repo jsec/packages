@@ -1,10 +1,8 @@
+import reactConfig from '@jarsec/eslint-config/react';
+import { ESLint } from 'eslint';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import test from 'node:test';
-
-import { ESLint } from 'eslint';
-
-import reactConfig from '@jarsec/eslint-config/react';
 
 const eslint = new ESLint({
     overrideConfig: [
@@ -35,10 +33,7 @@ test('loads the React config through the public package export', async () => {
 });
 
 test('accepts valid JSX', async () => {
-    const ruleIds = await lint(
-        'export const Greeting = () => <div>Hello</div>;\n',
-        'valid.jsx',
-    );
+    const ruleIds = await lint('export const Greeting = () => <div>Hello</div>;\n', 'valid.jsx');
 
     assert.deepEqual(ruleIds, []);
 });

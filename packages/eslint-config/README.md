@@ -1,6 +1,6 @@
 # ESLint Configuration
 
-*Note:* This configuration requires ESLint >=10.4.
+_Note:_ This configuration requires ESLint >=10.4.
 
 This package contains my standard ESLint configuration.
 
@@ -27,5 +27,5 @@ import config from '@jarsec/eslint.config';
 export default [
     ...config,
     // other configurations
-]
+];
 ```

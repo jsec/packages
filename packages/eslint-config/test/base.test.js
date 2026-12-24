@@ -1,9 +1,7 @@
+import baseConfig from '@jarsec/eslint-config';
+import { ESLint } from 'eslint';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-
-import { ESLint } from 'eslint';
-
-import baseConfig from '@jarsec/eslint-config';
 
 const eslint = new ESLint({
     overrideConfig: baseConfig,
@@ -29,54 +27,40 @@ test('accepts valid JavaScript', async () => {
 });
 
 test('reports undefined variables in JavaScript', async () => {
-    const ruleIds = await lint(
-        'console.log(missingValue);\n',
-        'invalid.js',
-    );
+    const ruleIds = await lint('console.log(missingValue);\n', 'invalid.js');
 
     assert.deepEqual(ruleIds, ['no-undef']);
 });
 
 test('accepts valid TypeScript', async () => {
-    const ruleIds = await lint(
-        'export type User = {\n    name: string;\n};\n',
-        'valid.ts',
-    );
+    const ruleIds = await lint('export type User = {\n    name: string;\n};\n', 'valid.ts');
 
     assert.deepEqual(ruleIds, []);
 });
 
 test('requires type aliases in TypeScript', async () => {
-    const ruleIds = await lint(
-        'export interface User {\n    name: string;\n}\n',
-        'invalid.ts',
-    );
+    const ruleIds = await lint('export interface User {\n    name: string;\n}\n', 'invalid.ts');
 
-    assert.deepEqual(ruleIds, [
-        '@typescript-eslint/consistent-type-definitions',
-    ]);
+    assert.deepEqual(ruleIds, ['@typescript-eslint/consistent-type-definitions']);
 });
 
 test('accepts JSDoc comments with asterisk prefixes', async () => {
-    const ruleIds = await lint(
-        '/**\n * The answer.\n */\nexport const answer = 42;\n',
-        'jsdoc.js',
-    );
+    const ruleIds = await lint('/**\n * The answer.\n */\nexport const answer = 42;\n', 'jsdoc.js');
 
     assert.deepEqual(ruleIds, []);
 });
 
 test('accepts a valid package.json', async () => {
     const ruleIds = await lint(
-        '{\n'
-            + '    "name": "example",\n'
-            + '    "version": "1.0.0",\n'
-            + '    "private": true,\n'
-            + '    "type": "module",\n'
-            + '    "engines": {\n'
-            + '        "node": ">=24"\n'
-            + '    }\n'
-            + '}\n',
+        '{\n' +
+            '    "name": "example",\n' +
+            '    "version": "1.0.0",\n' +
+            '    "private": true,\n' +
+            '    "type": "module",\n' +
+            '    "engines": {\n' +
+            '        "node": ">=24"\n' +
+            '    }\n' +
+            '}\n',
         'package.json',
     );
 
@@ -85,18 +69,18 @@ test('accepts a valid package.json', async () => {
 
 test('rejects HTTP dependencies in package.json', async () => {
     const ruleIds = await lint(
-        '{\n'
-            + '    "name": "example",\n'
-            + '    "version": "1.0.0",\n'
-            + '    "private": true,\n'
-            + '    "type": "module",\n'
-            + '    "engines": {\n'
-            + '        "node": ">=24"\n'
-            + '    },\n'
-            + '    "dependencies": {\n'
-            + '        "other": "http://example.com/example.tgz"\n'
-            + '    }\n'
-            + '}\n',
+        '{\n' +
+            '    "name": "example",\n' +
+            '    "version": "1.0.0",\n' +
+            '    "private": true,\n' +
+            '    "type": "module",\n' +
+            '    "engines": {\n' +
+            '        "node": ">=24"\n' +
+            '    },\n' +
+            '    "dependencies": {\n' +
+            '        "other": "http://example.com/example.tgz"\n' +
+            '    }\n' +
+            '}\n',
         'package.json',
     );
 
