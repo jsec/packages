@@ -1,7 +1,4 @@
-prepare-commit-msg:
+commit-msg:
   commands:
-    commitizen:
-      interactive: true
-      run: pnpm cz --hook
-      env:
-        LEFTHOOK: 0
+    commitlint:
+      run: pnpm exec commitlint --edit {1}

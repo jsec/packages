@@ -26,3 +26,5 @@ pnpm install
 | `pnpm format`    | Formats the repo with oxfmt                                             |
 | `pnpm test`      | Builds each package, then runs its tests                                |
 | `pnpm changeset` | Records a version bump and changelog entry for the packages you changed |
+
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/). Run `lefthook install` once to add the `commit-msg` hook.

@@ -59,7 +59,7 @@
     {
       "description": "Commit tooling",
       "groupName": "commit tooling",
-      "matchPackageNames": ["commitizen", "cz-conventional-changelog"]
+      "matchPackageNames": ["@commitlint/cli", "@commitlint/config-conventional"]
     }
   ]
 }
