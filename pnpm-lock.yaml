@@ -181,6 +181,21 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    oxfmt:
+      specifier: 0.83.0
+      version: 0.83.0
+    oxlint:
+      specifier: 1.97.0
+      version: 1.97.0
+    oxlint-tsgolint:
+      specifier: 7.0.2009
+      version: 7.0.2009
+    typescript:
+      specifier: 6.0.3
+      version: 6.0.3
+
 importers:
 
   .:
@@ -201,19 +216,19 @@ importers:
         specifier: workspace:*
         version: link:packages/tsconfig
       oxfmt:
-        specifier: 0.83.0
+        specifier: 'catalog:'
         version: 0.83.0
       oxlint:
-        specifier: 1.97.0
+        specifier: 'catalog:'
         version: 1.97.0(oxlint-tsgolint@7.0.2009)
       oxlint-tsgolint:
-        specifier: 7.0.2009
+        specifier: 'catalog:'
         version: 7.0.2009
       turbo:
         specifier: 2.11.17
         version: 2.11.17
       typescript:
-        specifier: ^6.0.3
+        specifier: 'catalog:'
         version: 6.0.3
 
   packages/eslint-config:
@@ -256,19 +271,19 @@ importers:
         version: 8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
     devDependencies:
       typescript:
-        specifier: 6.0.3
+        specifier: 'catalog:'
         version: 6.0.3
 
   packages/oxlint-config:
     devDependencies:
       oxfmt:
-        specifier: 0.83.0
+        specifier: 'catalog:'
         version: 0.83.0
       oxlint:
-        specifier: 1.97.0
+        specifier: 'catalog:'
         version: 1.97.0(oxlint-tsgolint@7.0.2009)
       oxlint-tsgolint:
-        specifier: 7.0.2009
+        specifier: 'catalog:'
         version: 7.0.2009
 
   packages/structlog:
@@ -280,7 +295,7 @@ importers:
         specifier: ^24.0.0
         version: 24.19.5
       typescript:
-        specifier: ^6.0.3
+        specifier: 'catalog:'
         version: 6.0.3
 
   packages/tsconfig:

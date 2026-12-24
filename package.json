@@ -19,11 +19,11 @@
     "@commitlint/config-conventional": "21.3.0",
     "@jarsec/oxlint-config": "workspace:*",
     "@jarsec/tsconfig": "workspace:*",
-    "oxfmt": "0.83.0",
-    "oxlint": "1.97.0",
-    "oxlint-tsgolint": "7.0.2009",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
     "turbo": "2.11.17",
-    "typescript": "^6.0.3"
+    "typescript": "catalog:"
   },
   "commitlint": {
     "extends": [

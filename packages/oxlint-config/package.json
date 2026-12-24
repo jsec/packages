@@ -25,9 +25,9 @@
     "test": "node --test test/*.test.js"
   },
   "devDependencies": {
-    "oxfmt": "0.83.0",
-    "oxlint": "1.97.0",
-    "oxlint-tsgolint": "7.0.2009"
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:"
   },
   "peerDependencies": {
     "oxfmt": "^0.83.0",
