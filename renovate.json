@@ -21,45 +21,43 @@
   },
   "packageRules": [
     {
-      "description": "ESLint ecosystem",
-      "groupName": "eslint ecosystem",
+      "description": "One group per published package",
+      "matchFileNames": ["packages/**"],
+      "matchDepTypes": ["dependencies", "peerDependencies"],
+      "groupName": "{{parentDir}} dependencies"
+    },
+    {
+      "description": "Peer dependencies",
+      "matchDepTypes": ["peerDependencies"],
+      "rangeStrategy": "widen"
+    },
+    {
+      "description": "Repo tooling",
+      "groupName": "repo tooling",
       "matchPackageNames": [
-        "eslint",
-        "@eslint/js",
-        "@eslint-react/eslint-plugin",
-        "eslint-plugin-n",
-        "eslint-plugin-perfectionist",
-        "eslint-plugin-unicorn",
-        "@stylistic/eslint-plugin",
-        "typescript-eslint"
-      ]
+        "@changesets/cli",
+        "@commitlint/cli",
+        "@commitlint/config-conventional",
+        "pnpm",
+        "turbo"
+      ],
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
+      "description": "Actions",
+      "groupName": "repo tooling",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pinDigest"]
+    },
+    {
+      "description": "oxc",
+      "groupName": "oxc",
+      "matchPackageNames": ["oxfmt", "oxlint", "oxlint-tsgolint"]
     },
     {
       "description": "TypeScript",
       "groupName": "typescript",
       "matchPackageNames": ["typescript"]
-    },
-    {
-      "description": "Oxlint",
-      "groupName": "oxlint",
-      "matchPackageNames": ["oxlint", "oxlint-tsgolint"]
-    },
-    {
-      "description": "Build tooling",
-      "groupName": "build tooling",
-      "matchPackageNames": ["turbo"],
-      "rangeStrategy": "pin"
-    },
-    {
-      "description": "Release tooling",
-      "groupName": "release tooling",
-      "matchPackageNames": ["@changesets/cli"],
-      "matchUpdateTypes": ["minor", "patch"]
-    },
-    {
-      "description": "Commit tooling",
-      "groupName": "commit tooling",
-      "matchPackageNames": ["@commitlint/cli", "@commitlint/config-conventional"]
     }
   ]
 }
