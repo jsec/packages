@@ -1,5 +1,11 @@
 # @jarsec/eslint-config
 
+## 7.6.1
+
+### Patch Changes
+
+- d3a9575: Move the package from the `jsec/code-quality-tools` repository to `jsec/packages`.
+
 ## 7.6.0
 
 ### Minor Changes

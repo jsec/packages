@@ -1,6 +1,6 @@
 {
   "name": "@jarsec/tsconfig",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "jsec's tsconfig configurations",
   "homepage": "https://github.com/jsec/packages/tree/develop/packages/tsconfig#readme",
   "license": "MIT",

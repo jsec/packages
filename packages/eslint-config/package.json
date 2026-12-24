@@ -1,6 +1,6 @@
 {
   "name": "@jarsec/eslint-config",
-  "version": "7.6.0",
+  "version": "7.6.1",
   "description": "jsec's eslint configurations",
   "homepage": "https://github.com/jsec/packages/tree/develop/packages/eslint-config#readme",
   "license": "MIT",

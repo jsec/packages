@@ -1,5 +1,11 @@
 # @jarsec/oxlint-config
 
+## 2.1.4
+
+### Patch Changes
+
+- d3a9575: Move the package from the `jsec/code-quality-tools` repository to `jsec/packages`.
+
 ## 2.1.3
 
 ### Patch Changes
