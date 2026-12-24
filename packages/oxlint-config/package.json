@@ -1,6 +1,6 @@
 {
     "name": "@jarsec/oxlint-config",
-    "version": "2.1.2",
+    "version": "2.1.3",
     "description": "jsec's oxlint and oxfmt configurations",
     "homepage": "https://github.com/jsec/code-quality-tools#readme",
     "license": "MIT",
