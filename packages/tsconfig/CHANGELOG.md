@@ -1,5 +1,11 @@
 # @jarsec/tsconfig
 
+## 5.0.1
+
+### Patch Changes
+
+- d3a9575: Move the package from the `jsec/code-quality-tools` repository to `jsec/packages`.
+
 ## 5.0.0
 
 ### Major Changes
