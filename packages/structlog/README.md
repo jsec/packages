@@ -87,7 +87,7 @@ configure({
 });
 ```
 
-Call `configure()` once at startup. It also changes loggers that already exist.
+Call `configure()` once at startup. It also changes loggers that already exist. To set just the log level, use the `LOG_LEVEL` environment variable instead.
 
 ## Send logs to Datadog or Google Cloud Logging
 
@@ -173,7 +173,7 @@ Changes the options you pass, and keeps the current value of the others.
 
 | Option       | Default                                                                   | Description                                                 |
 | ------------ | ------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `level`      | `'trace'`                                                                 | Calls below this level do nothing. An unknown level throws. |
+| `level`      | `LOG_LEVEL`, ignoring case, otherwise `'trace'`                           | Calls below this level do nothing. An unknown level throws. |
 | `processors` | `[mergeContext, addLogLevel, timeStamper]`                                | Run in order on every event.                                |
 | `renderer`   | `consoleRenderer()` when stdout is a terminal, otherwise `jsonRenderer()` | Turns the event into one line of text.                      |
 | `write`      | Writes to stdout                                                          | Receives each line, including its trailing newline.         |

@@ -2,6 +2,8 @@ import { inspect, styleText } from 'node:util';
 
 import type { Level, LogEvent, Renderer } from './types.ts';
 
+import { isLevel } from './types.ts';
+
 type Style = Parameters<typeof styleText>[0];
 type Paint = (style: Style, text: string) => string;
 
@@ -29,10 +31,6 @@ const LEVEL_STYLES = {
     trace: 'green',
     warn: 'yellow',
 } satisfies Record<Level, Style>;
-
-function isLevel(value: unknown): value is Level {
-    return typeof value === 'string' && Object.hasOwn(LEVEL_STYLES, value);
-}
 
 function formatValue(value: unknown, depth: number | null = null): string {
     if (typeof value === 'string' && !NEEDS_QUOTES.test(value)) {

@@ -22,6 +22,15 @@ function dropHealthChecks(event: LogEvent) {
     return event.path === '/health' ? null : event;
 }
 
+function runScript(script: string, env: NodeJS.ProcessEnv = {}) {
+    return execFileSync(process.execPath, ['--input-type=module', '--eval', script], {
+        cwd: import.meta.dirname,
+        encoding: 'utf8',
+        env: { ...process.env, ...env },
+        stdio: 'pipe',
+    });
+}
+
 describe('logger', () => {
     let events: LogEvent[];
     let lines: string[];
@@ -204,20 +213,38 @@ describe('logger', () => {
         it('should write JSON when stdout is not a terminal', () => {
             const script =
                 "import { getLogger } from '@jarsec/structlog'; getLogger().info('started', { port: 3000 })";
-            const stdout = execFileSync(
-                process.execPath,
-                ['--input-type=module', '--eval', script],
-                {
-                    cwd: import.meta.dirname,
-                    encoding: 'utf8',
-                },
-            );
+            const stdout = runScript(script);
 
             assert.partialDeepStrictEqual(JSON.parse(stdout), {
                 event: 'started',
                 level: 'info',
                 port: 3000,
             });
+        });
+
+        it('should use the level from LOG_LEVEL, ignoring case', () => {
+            const script =
+                "import { getLogger } from '@jarsec/structlog'; getLogger().info('started'); getLogger().warn('slow')";
+            const stdout = runScript(script, { LOG_LEVEL: 'WARN' });
+
+            assert.partialDeepStrictEqual(JSON.parse(stdout), { event: 'slow', level: 'warn' });
+        });
+
+        it('should use trace when LOG_LEVEL is empty', () => {
+            const script =
+                "import { getLogger } from '@jarsec/structlog'; getLogger().trace('started')";
+            const stdout = runScript(script, { LOG_LEVEL: '' });
+
+            assert.partialDeepStrictEqual(JSON.parse(stdout), { event: 'started', level: 'trace' });
+        });
+
+        it('should throw on import when LOG_LEVEL is unknown', () => {
+            const script = "import '@jarsec/structlog'";
+
+            assert.throws(
+                () => runScript(script, { LOG_LEVEL: 'loud' }),
+                /Unknown log level "loud"/,
+            );
         });
     });
 

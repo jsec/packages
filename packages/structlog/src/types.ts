@@ -4,6 +4,10 @@ export const LEVELS = ['trace', 'debug', 'info', 'warn', 'error', 'fatal'] as co
 
 export type Level = (typeof LEVELS)[number];
 
+export function isLevel(value: unknown): value is Level {
+    return LEVELS.some(level => level === value);
+}
+
 /** `event`, `level` and `timestamp` can't be passed as fields. */
 export type Fields = {
     [key: string]: unknown;
