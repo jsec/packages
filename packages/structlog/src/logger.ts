@@ -1,13 +1,11 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 
-import type { Fields, Level, LogEvent } from './types.ts';
+import type { Fields, Level, LogEvent, Processor } from './types.ts';
 
 import { getConfiguration } from './configuration.ts';
-import { mergeContext } from './context.ts';
-import { addLogLevel } from './processors.ts';
 import { LEVELS } from './types.ts';
 
-export const captureStorage = new AsyncLocalStorage<LogEvent[]>();
+export const processorStorage = new AsyncLocalStorage<Processor[]>();
 
 export class Logger {
     readonly #fields: Fields;
@@ -63,16 +61,10 @@ export class Logger {
         }
 
         const context = { logger: this, method };
-        const capturedEvents = captureStorage.getStore();
+        const processors = processorStorage.getStore() ?? configuration.processors;
         let event: LogEvent = { ...this.#fields, ...fields, event: message };
 
-        if (capturedEvents) {
-            capturedEvents.push(addLogLevel(mergeContext(event), context));
-
-            return;
-        }
-
-        for (const processor of configuration.processors) {
+        for (const processor of processors) {
             const processedEvent = processor(event, context);
 
             if (processedEvent === null) {

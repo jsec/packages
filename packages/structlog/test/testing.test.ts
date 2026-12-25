@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { beforeEach, describe, it } from 'node:test';
 
-import { configure, getLogger, withContext } from '../src/index.ts';
+import { configure, getLogger, mergeContext, redact, withContext } from '../src/index.ts';
 import { captureLogs } from '../src/testing.ts';
 
 async function logLater(event: string) {
@@ -22,7 +22,7 @@ describe('captureLogs', () => {
         });
     });
 
-    it('should return events without running processors or writing them', async () => {
+    it('should return events without running the configured processors or writing them', async () => {
         const events = await captureLogs(() =>
             withContext({ requestId: 'abc' }, () =>
                 getLogger({ service: 'api' }).warn('slow', { ms: 5 }),
@@ -39,6 +39,34 @@ describe('captureLogs', () => {
                 service: 'api',
             },
         ]);
+    });
+
+    it('should run only the given processors, in order', async () => {
+        const events = await captureLogs(
+            () => withContext({ token: 'abc' }, () => getLogger().info('saved', { password: 'x' })),
+            { processors: [mergeContext, redact(['password', 'token'])] },
+        );
+
+        assert.deepStrictEqual(lines, []);
+        assert.deepStrictEqual(events, [
+            {
+                event: 'saved',
+                password: '[REDACTED]',
+                token: '[REDACTED]',
+            },
+        ]);
+    });
+
+    it('should leave out events that a given processor drops', async () => {
+        const events = await captureLogs(
+            () => {
+                getLogger().info('request', { path: '/health' });
+                getLogger().info('request', { path: '/users' });
+            },
+            { processors: [event => (event.path === '/health' ? null : event)] },
+        );
+
+        assert.deepStrictEqual(events, [{ event: 'request', path: '/users' }]);
     });
 
     it('should keep concurrent captures separate', async () => {

@@ -146,7 +146,15 @@ const events = await captureLogs(() => createUser({ name: 'Ada' }));
 expect(events).toEqual([{ event: 'user_created', level: 'info', name: 'Ada' }]);
 ```
 
-`captureLogs()` doesn't run processors. To test a processor, call it with an event and `{ logger, method }`.
+`captureLogs()` doesn't run your configured processors. To test them, pass the list:
+
+```ts
+const events = await captureLogs(() => login({ password: 'x' }), {
+    processors: [redact(['password'])],
+});
+
+expect(events).toMatchObject([{ event: 'user_login', password: '[REDACTED]' }]);
+```
 
 ## Reference
 
@@ -227,28 +235,32 @@ Writes the timestamp in local time, the level, the event, the `logger` field in 
 | `padEventTo` | `30`                                                      | Minimum width of the event text.              |
 | `sortKeys`   | `true`                                                    | Whether to sort the remaining fields by name. |
 
-### `captureLogs(callback)`
+### `captureLogs(callback, options?)`
 
 Imported from `@jarsec/structlog/testing`. Runs the callback, waits for it if it returns a promise, and returns the events it logged. The events aren't written.
 
-- Events include bound fields, `withContext()` fields and `level`, but not `timestamp`.
-- Configured processors don't run.
+- By default, events include bound fields, `withContext()` fields and `level`, but not `timestamp`.
 - Events below the configured level aren't captured.
 - Captures that run at the same time don't see each other's events.
 
+| Option       | Default                       | Description                                                       |
+| ------------ | ----------------------------- | ----------------------------------------------------------------- |
+| `processors` | `[mergeContext, addLogLevel]` | Run in order on every captured event, replacing the default list. |
+
 ### Types
 
-| Type                     | Description                                                          |
-| ------------------------ | -------------------------------------------------------------------- |
-| `Fields`                 | The fields you pass to a logger.                                     |
-| `LogEvent`               | An event as processors and renderers receive it. Always has `event`. |
-| `Level`                  | One of the level names.                                              |
-| `Processor`              | `(event: LogEvent, context: ProcessorContext) => LogEvent \| null`   |
-| `ProcessorContext`       | `{ logger: Logger; method: Level }`                                  |
-| `Renderer`               | `(event: LogEvent, context: ProcessorContext) => string`             |
-| `Configuration`          | The options of `configure()`.                                        |
-| `ConsoleRendererOptions` | The options of `consoleRenderer()`.                                  |
-| `JsonRendererOptions`    | The options of `jsonRenderer()`.                                     |
+| Type                     | Description                                                                |
+| ------------------------ | -------------------------------------------------------------------------- |
+| `Fields`                 | The fields you pass to a logger.                                           |
+| `LogEvent`               | An event as processors and renderers receive it. Always has `event`.       |
+| `Level`                  | One of the level names.                                                    |
+| `Processor`              | `(event: LogEvent, context: ProcessorContext) => LogEvent \| null`         |
+| `ProcessorContext`       | `{ logger: Logger; method: Level }`                                        |
+| `Renderer`               | `(event: LogEvent, context: ProcessorContext) => string`                   |
+| `Configuration`          | `configure()` options.                                                     |
+| `ConsoleRendererOptions` | `consoleRenderer()` options.                                               |
+| `JsonRendererOptions`    | `jsonRenderer()` options.                                                  |
+| `CaptureLogsOptions`     | `captureLogs()` options.                                                   |
 
 ## License
 
