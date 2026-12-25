@@ -29,6 +29,11 @@ export class Logger {
         return new Logger(fields);
     }
 
+    // oxlint-disable-next-line class-methods-use-this -- Called on a logger, like info() and warn().
+    isEnabled(level: Level): boolean {
+        return LEVELS.indexOf(level) >= LEVELS.indexOf(getConfiguration().level);
+    }
+
     trace(event: string, fields?: Fields): void {
         this.#log('trace', event, fields);
     }
@@ -54,12 +59,11 @@ export class Logger {
     }
 
     #log(method: Level, message: string, fields?: Fields): void {
-        const configuration = getConfiguration();
-
-        if (LEVELS.indexOf(method) < LEVELS.indexOf(configuration.level)) {
+        if (!this.isEnabled(method)) {
             return;
         }
 
+        const configuration = getConfiguration();
         const context = { logger: this, method };
         const processors = processorStorage.getStore() ?? configuration.processors;
         let event: LogEvent = { ...this.#fields, ...fields, event: message };

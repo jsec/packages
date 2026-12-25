@@ -167,6 +167,15 @@ describe('logger', () => {
             assert.deepStrictEqual(lines, ['logged\n']);
         });
 
+        it('should report which levels are enabled', () => {
+            const logger = getLogger();
+            configure({ level: 'warn' });
+
+            assert.strictEqual(logger.isEnabled('info'), false);
+            assert.strictEqual(logger.isEnabled('warn'), true);
+            assert.strictEqual(logger.isEnabled('error'), true);
+        });
+
         it('should reject an unknown level', () => {
             // @ts-expect-error -- `verbose` is not a level.
             assert.throws(() => configure({ level: 'verbose' }), /Unknown log level "verbose"/);

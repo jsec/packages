@@ -168,8 +168,9 @@ Returns a `Logger` with the given fields.
 | ----------------------- | -------------------------------------------------------------------------------- |
 | `trace(event, fields?)` | Logs at `trace`. `debug`, `info`, `warn`, `error` and `fatal` work the same way. |
 | `bind(fields)`          | Returns a new logger with these fields added.                                    |
-| `unbind(...names)`      | Returns a new logger without these fields. Names that aren't bound are ignored.  |
+| `unbind(...names)`      | Returns a new logger without these fields.                                       |
 | `new(fields?)`          | Returns a new logger with only these fields.                                     |
+| `isEnabled(level)`      | Returns whether events at this level are logged.                                 |
 
 The levels, from least to most severe, are `trace`, `debug`, `info`, `warn`, `error` and `fatal`.
 
@@ -249,18 +250,18 @@ Imported from `@jarsec/structlog/testing`. Runs the callback, waits for it if it
 
 ### Types
 
-| Type                     | Description                                                                |
-| ------------------------ | -------------------------------------------------------------------------- |
-| `Fields`                 | The fields you pass to a logger.                                           |
-| `LogEvent`               | An event as processors and renderers receive it. Always has `event`.       |
-| `Level`                  | One of the level names.                                                    |
-| `Processor`              | `(event: LogEvent, context: ProcessorContext) => LogEvent \| null`         |
-| `ProcessorContext`       | `{ logger: Logger; method: Level }`                                        |
-| `Renderer`               | `(event: LogEvent, context: ProcessorContext) => string`                   |
-| `Configuration`          | `configure()` options.                                                     |
-| `ConsoleRendererOptions` | `consoleRenderer()` options.                                               |
-| `JsonRendererOptions`    | `jsonRenderer()` options.                                                  |
-| `CaptureLogsOptions`     | `captureLogs()` options.                                                   |
+| Type                     | Description                                                          |
+| ------------------------ | -------------------------------------------------------------------- |
+| `Fields`                 | The fields you pass to a logger.                                     |
+| `LogEvent`               | An event as processors and renderers receive it. Always has `event`. |
+| `Level`                  | One of the level names.                                              |
+| `Processor`              | `(event: LogEvent, context: ProcessorContext) => LogEvent \| null`   |
+| `ProcessorContext`       | `{ logger: Logger; method: Level }`                                  |
+| `Renderer`               | `(event: LogEvent, context: ProcessorContext) => string`             |
+| `Configuration`          | `configure()` options.                                               |
+| `ConsoleRendererOptions` | `consoleRenderer()` options.                                         |
+| `JsonRendererOptions`    | `jsonRenderer()` options.                                            |
+| `CaptureLogsOptions`     | `captureLogs()` options.                                             |
 
 ## License
 
