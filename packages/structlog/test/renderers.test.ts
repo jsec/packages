@@ -7,6 +7,7 @@ import type { LogEvent } from '../src/index.ts';
 import { consoleRenderer, getLogger, jsonRenderer } from '../src/index.ts';
 
 const context = { logger: getLogger(), method: 'info' } as const;
+const renderJson = jsonRenderer();
 
 function createError(message: string, stackFrames: string[], options?: ErrorOptions) {
     const error = new Error(message, options);
@@ -217,11 +218,14 @@ describe('consoleRenderer', () => {
 
 describe('jsonRenderer', () => {
     it('should write timestamps as UTC ISO strings and BigInts as strings', () => {
-        const line = jsonRenderer({
-            amount: 10n,
-            event: 'paid',
-            timestamp: new Date(0),
-        });
+        const line = renderJson(
+            {
+                amount: 10n,
+                event: 'paid',
+                timestamp: new Date(0),
+            },
+            context,
+        );
 
         assert.strictEqual(
             line,
@@ -234,11 +238,14 @@ describe('jsonRenderer', () => {
         const parent: Record<string, unknown> = { first: shared, second: shared };
         parent.self = parent;
 
-        const line = jsonRenderer({
-            event: 'saved',
-            parent,
-            shared,
-        });
+        const line = renderJson(
+            {
+                event: 'saved',
+                parent,
+                shared,
+            },
+            context,
+        );
 
         assert.deepStrictEqual(JSON.parse(line), {
             event: 'saved',
@@ -254,7 +261,7 @@ describe('jsonRenderer', () => {
     it('should include custom error properties', () => {
         const err = Object.assign(createError('failed', []), { code: 'E_BAD', statusCode: 400 });
 
-        const line = jsonRenderer({ err, event: 'failed' });
+        const line = renderJson({ err, event: 'failed' }, context);
 
         assert.deepStrictEqual(JSON.parse(line), {
             err: {
@@ -269,7 +276,7 @@ describe('jsonRenderer', () => {
     });
 
     it('should write errors created in another JavaScript context', () => {
-        const line = jsonRenderer({ err: createErrorInAnotherContext(), event: 'failed' });
+        const line = renderJson({ err: createErrorInAnotherContext(), event: 'failed' }, context);
 
         assert.deepStrictEqual(JSON.parse(line), {
             err: {
@@ -293,7 +300,7 @@ describe('jsonRenderer', () => {
         err.stack = 'AggregateError: all failed';
         err.cause = err;
 
-        const line = jsonRenderer({ err, event: 'failed' });
+        const line = renderJson({ err, event: 'failed' }, context);
 
         assert.deepStrictEqual(JSON.parse(line), {
             err: {
@@ -311,5 +318,27 @@ describe('jsonRenderer', () => {
             },
             event: 'failed',
         });
+    });
+
+    it('should rename the event field to eventKey', () => {
+        const line = jsonRenderer({ eventKey: 'message' })(
+            {
+                duration: 5,
+                event: 'user_login',
+                userId: 1,
+            },
+            context,
+        );
+
+        assert.strictEqual(line, '{"duration":5,"userId":1,"message":"user_login"}');
+    });
+
+    it('should replace a field that has the same name as eventKey', () => {
+        const line = jsonRenderer({ eventKey: 'message' })(
+            { event: 'user_login', message: 'from a field' },
+            context,
+        );
+
+        assert.strictEqual(line, '{"message":"user_login"}');
     });
 });

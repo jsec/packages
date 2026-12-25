@@ -16,7 +16,7 @@ export type Configuration = {
 let configuration: Configuration = {
     level: 'trace',
     processors: [mergeContext, addLogLevel, timeStamper],
-    renderer: process.stdout.isTTY ? consoleRenderer() : jsonRenderer,
+    renderer: process.stdout.isTTY ? consoleRenderer() : jsonRenderer(),
     write: line => process.stdout.write(line),
 };
 

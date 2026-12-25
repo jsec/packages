@@ -44,15 +44,11 @@ When stdout isn't a terminal:
 
 ## Log an error
 
-Pass the error as `err`:
-
 ```ts
 log.error('job_failed', { err, job: 'sync' });
 ```
 
-In a terminal, the stack is printed below the line. An error in any other field is printed the same way, after the field name in brackets. See [`jsonRenderer`](#jsonrenderer) and [`consoleRenderer()`](#consolerendereroptions) for what each one writes.
-
-Properties added to an error, such as `code` or `statusCode`, are logged too. Some libraries add request headers to their errors, so use [`redact()`](#hide-sensitive-fields) if yours do.
+In a terminal, the stack is printed below the line. Custom properties such as `code` are logged too, so use [`redact()`](#hide-sensitive-fields) if your errors include request headers.
 
 ## Add fields to a logger
 
@@ -62,11 +58,11 @@ const serviceLog = userLog.unbind('userId');
 const emptyLog = userLog.new();
 ```
 
-Each call returns a new logger, and `log` keeps its own fields.
+Each call returns a new logger. `log` keeps its own fields.
 
 ## Add fields to a whole request
 
-`withContext()` adds fields to every event logged inside its callback, including in functions it calls and after an `await`. `bindContext()` adds more fields to the same request:
+Every event logged inside `withContext()` includes its fields, including after an `await`. `bindContext()` adds more fields from inside it:
 
 ```ts
 import { bindContext, withContext } from '@jarsec/structlog';
@@ -86,12 +82,22 @@ import { configure, jsonRenderer } from '@jarsec/structlog';
 
 configure({
     level: 'info',
-    renderer: jsonRenderer,
+    renderer: jsonRenderer(),
     write: line => process.stderr.write(line),
 });
 ```
 
-Call `configure()` once at startup. It also applies to loggers that already exist. See [`configure()`](#configureoptions) for every option.
+Call `configure()` once at startup. It also changes loggers that already exist.
+
+## Send logs to Datadog or Google Cloud Logging
+
+Both show the `message` field as the log text. Write the event text there instead of in `event`:
+
+```ts
+import { configure, jsonRenderer } from '@jarsec/structlog';
+
+configure({ renderer: jsonRenderer({ eventKey: 'message' }) });
+```
 
 ## Hide sensitive fields
 
@@ -110,22 +116,9 @@ configure({
 });
 ```
 
-`captureLogs()` doesn't run processors, so test your list by calling the processor directly:
-
-```ts
-const event = redact(['password'])(
-    { event: 'saved', password: 'x' },
-    { logger: getLogger(), method: 'info' },
-);
-
-expect(event).toEqual({ event: 'saved', password: '[REDACTED]' });
-```
-
-See [`redact()`](#redactnames) for how names are matched.
-
 ## Drop or change events
 
-Write a processor. It receives each event and returns the event to pass on, or `null` to drop it:
+Write a processor. Return the event to keep it, or `null` to drop it:
 
 ```ts
 import {
@@ -153,6 +146,8 @@ const events = await captureLogs(() => createUser({ name: 'Ada' }));
 expect(events).toEqual([{ event: 'user_created', level: 'info', name: 'Ada' }]);
 ```
 
+`captureLogs()` doesn't run processors. To test a processor, call it with an event and `{ logger, method }`.
+
 ## Reference
 
 ### `getLogger(fields?)`
@@ -176,16 +171,16 @@ Fields can have any name except `event`, `level` and `timestamp`. A logger copie
 
 Changes the options you pass, and keeps the current value of the others.
 
-| Option       | Default                                                                 | Description                                                 |
-| ------------ | ----------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `level`      | `'trace'`                                                               | Calls below this level do nothing. An unknown level throws. |
-| `processors` | `[mergeContext, addLogLevel, timeStamper]`                              | Run in order on every event.                                |
-| `renderer`   | `consoleRenderer()` when stdout is a terminal, otherwise `jsonRenderer` | Turns the event into one line of text.                      |
-| `write`      | Writes to stdout                                                        | Receives each line, including its trailing newline.         |
+| Option       | Default                                                                   | Description                                                 |
+| ------------ | ------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `level`      | `'trace'`                                                                 | Calls below this level do nothing. An unknown level throws. |
+| `processors` | `[mergeContext, addLogLevel, timeStamper]`                                | Run in order on every event.                                |
+| `renderer`   | `consoleRenderer()` when stdout is a terminal, otherwise `jsonRenderer()` | Turns the event into one line of text.                      |
+| `write`      | Writes to stdout                                                          | Receives each line, including its trailing newline.         |
 
 ### `withContext(fields, callback)`
 
-Runs the callback and returns what it returns. Every event logged inside the callback includes the fields, as long as `mergeContext` is one of the processors. Calls can be nested, and the inner call's fields win when names match.
+Runs the callback and returns its result. Events logged inside it include the fields, as long as `mergeContext` is one of the processors. Calls can be nested, and the inner call's fields win when names match.
 
 ### `bindContext(fields)`
 
@@ -193,7 +188,7 @@ Adds fields to the innermost `withContext()` call that's running. Throws if ther
 
 ### Processors
 
-A processor is a function `(event, context) => event | null`. `context` contains `logger` and `method`, the name of the level method that was called. Returning `null` drops the event. Processors are synchronous, and an error thrown by one reaches the code that called the logger.
+A processor is a function `(event, context) => event | null`. `context` contains `logger` and `method`, the level method that was called. Returning `null` drops the event. Processors are synchronous, and an error thrown by one reaches the code that called the logger.
 
 | Processor      | Description                                                                   |
 | -------------- | ----------------------------------------------------------------------------- |
@@ -210,13 +205,17 @@ Returns a processor that replaces the value of every field with one of these nam
 - Other objects, such as a `Map`, a `URL` or an instance of a class, are logged unchanged.
 - The processor logs copies, so your own objects aren't changed.
 
-### `jsonRenderer`
+### `jsonRenderer(options?)`
 
 Writes the event as one line of JSON.
 
 - A `Date` is written as a UTC ISO string, and a `BigInt` as a string.
 - An error is written as an object with `name`, `message`, `stack`, `cause`, `errors` and any custom properties.
 - An object that contains itself is written as `"[Circular]"` where it repeats.
+
+| Option     | Default   | Description                                                                               |
+| ---------- | --------- | ----------------------------------------------------------------------------------------- |
+| `eventKey` | `'event'` | The name of the field for the event text. A field that already has this name is replaced. |
 
 ### `consoleRenderer(options?)`
 
@@ -249,6 +248,7 @@ Imported from `@jarsec/structlog/testing`. Runs the callback, waits for it if it
 | `Renderer`               | `(event: LogEvent, context: ProcessorContext) => string`             |
 | `Configuration`          | The options of `configure()`.                                        |
 | `ConsoleRendererOptions` | The options of `consoleRenderer()`.                                  |
+| `JsonRendererOptions`    | The options of `jsonRenderer()`.                                     |
 
 ## License
 

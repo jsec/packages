@@ -7,6 +7,7 @@ import type { LogEvent } from '../src/index.ts';
 import { getLogger, jsonRenderer, redact } from '../src/index.ts';
 
 const context = { logger: getLogger(), method: 'info' } as const;
+const renderJson = jsonRenderer();
 
 function redactEvent(names: string[], event: LogEvent) {
     return redact(names)(event, context);
@@ -89,7 +90,7 @@ describe('redact', () => {
 
             assert.ok(Error.isError(event?.err));
             assert.ok(event.err instanceof AggregateError);
-            const written: unknown = JSON.parse(jsonRenderer(event));
+            const written: unknown = JSON.parse(renderJson(event, context));
 
             assert.deepStrictEqual(written, {
                 err: {
@@ -164,7 +165,7 @@ describe('redact', () => {
 
             assert.ok(event);
             assert.strictEqual(
-                jsonRenderer(event),
+                renderJson(event, context),
                 '{"event":"saved","session":{"user":{"password":"[REDACTED]","self":"[Circular]","session":"[Circular]"}}}',
             );
         });

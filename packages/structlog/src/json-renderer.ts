@@ -1,4 +1,8 @@
-import type { LogEvent } from './types.ts';
+import type { LogEvent, Renderer } from './types.ts';
+
+export type JsonRendererOptions = {
+    eventKey?: string;
+};
 
 type Ancestor = {
     original: object;
@@ -18,7 +22,22 @@ function serializeError(error: Error) {
     return Object.assign(standardProperties, error);
 }
 
-export function jsonRenderer(event: LogEvent): string {
+/** Creates a renderer that writes each event as one line of JSON. */
+export function jsonRenderer(options: JsonRendererOptions = {}): Renderer {
+    const eventKey = options.eventKey ?? 'event';
+
+    if (eventKey === 'event') {
+        return toJson;
+    }
+
+    return (logEvent: LogEvent) => {
+        const { event, ...fields } = logEvent;
+
+        return toJson({ ...fields, [eventKey]: event });
+    };
+}
+
+function toJson(event: object): string {
     const ancestors: Ancestor[] = [];
 
     return JSON.stringify(event, function replace(this: object, _key, value: unknown) {
